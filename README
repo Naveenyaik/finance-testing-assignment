@@ -1,0 +1,24 @@
+# QA Take Home Assignment
+
+## App Chosen
+OrangeHRM Demo (https://opensource-demo.orangehrmlive.com/)
+Chosen because it includes authentication and payroll-related workflows.
+
+## Tech Stack
+- UI Automation: Playwright (JavaScript)
+- API Testing: Playwright API
+
+## How to Run
+
+### Install
+npm install
+
+### Run UI Tests
+npx playwright test ui-tests
+
+### Run API Tests
+npx playwright test api-tests
+
+## Notes
+- Demo site may be slow occasionally
+- Reqres API used for API testing (no auth required)
