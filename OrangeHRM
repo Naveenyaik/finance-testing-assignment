@@ -1,0 +1,65 @@
+Manual Test Cases – OrangeHRM Login Module
+ Application
+OrangeHRM Demo
+Module
+Login
+| TC ID | Test Description | Steps | Expected Result | Priority |
+TC_001
+Verify login with valid credentials
+1. Open OrangeHRM Demo. 
+2. Enter Username: Admin. 
+3. Enter Password: admin123. 4. Click Login.
+User is successfully logged in and navigated to the Dashboard.
+High
+
+TC_002
+Verify login using Enter key
+1. Enter valid username and password. 
+2. Press Enter instead of clicking Login.
+User is successfully logged in.
+Medium
+
+TC_003
+Verify login with invalid username
+1. Enter invalid username. 
+2. Enter valid password. 
+3. Click Login.
+Error message "Invalid credentials" is displayed.
+High
+
+TC_004
+Verify login with invalid password
+1. Enter valid username. 
+2. Enter invalid password. 
+3. Click Login.
+Error message "Invalid credentials" is displayed.
+High
+
+TC_005
+Verify login with both username and password invalid
+1. Enter invalid username. 
+2. Enter invalid password. 
+3. Click Login.
+Error message "Invalid credentials" is displayed.
+High
+
+TC_006
+Verify login with empty username and password
+1. Leave both fields blank. 
+2. Click Login.
+Validation messages indicating required fields are displayed, and login is prevented.
+High
+
+TC_007
+Verify login with only username entered
+1. Enter valid username. 
+2. Leave password blank. 
+3. Click Login.
+Password field displays "Required" validation message.
+Medium
+
+TC_008
+Verify password field accepts masked input
+1. Enter any password in the Password field.
+Password characters are masked (displayed as dots/bullets) and not visible in plain text.
+Low
