@@ -1,0 +1,64 @@
+ui-tests/
+ ├── pages/
+ │    └── LoginPage.js
+ ├── tests/
+ │    └── login.spec.js
+ └── playwright.config.js
+
+class LoginPage {
+  constructor(page) {
+    this.page = page;
+    this.username = page.locator('input[name="username"]');
+    this.password = page.locator('input[name="password"]');
+    this.loginBtn = page.locator('button[type="submit"]');
+    this.errorMsg = page.locator('.oxd-alert-content-text');
+  }
+
+  async goto() {
+    await this.page.goto('https://opensource-demo.orangehrmlive.com/');
+  }
+
+  async login(user, pass) {
+    await this.username.fill(user);
+    await this.password.fill(pass);
+    await this.loginBtn.click();
+  }
+}
+
+module.exports = LoginPage;
+
+
+const { test, expect } = require('@playwright/test');
+const LoginPage = require('../pages/LoginPage');
+
+test.describe('Login Tests', () => {
+
+  test('TC_01 - Valid Login (Positive)', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
+    await loginPage.goto();
+    await loginPage.login('Admin', 'admin123');
+
+    await expect(page).toHaveURL(/dashboard/);
+  });
+
+  test('TC_02 - Invalid Password (Negative)', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
+    await loginPage.goto();
+    await loginPage.login('Admin', 'wrongpass');
+
+    await expect(loginPage.errorMsg).toBeVisible();
+    await expect(loginPage.errorMsg).toContainText('Invalid');
+  });
+
+  test('TC_03 - Empty Fields (Negative)', async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
+    await loginPage.goto();
+    await loginPage.login('', '');
+
+    await expect(page.locator('text=Required')).toBeVisible();
+  });
+
+});
